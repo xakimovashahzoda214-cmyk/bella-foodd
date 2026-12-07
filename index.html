@@ -1,0 +1,31 @@
+renderDashboard();
+renderMenu();
+renderCart();
+renderMyOrders();
+renderWaiter();
+renderKitchen();
+renderTables();
+renderHistory();
+renderFoodManagement();
+
+document.getElementById("waiterInfo").textContent="Mas'ul: "+waiter;
+}
+
+window.addEventListener("storage",function(e){
+if(["qrOrders","qrFoods","qrWaiter"].includes(e.key)){
+refresh();
+}
+});
+
+if("BroadcastChannel" in window){
+const channel=new BroadcastChannel("qr_restaurant");
+channel.onmessage=()=>refresh();
+const originalWrite=write;
+write=function(key,value){
+originalWrite(key,value);
+channel.postMessage("update");
+};
+}
+
+setInterval(()=>{
+if(doc
